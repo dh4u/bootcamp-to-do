@@ -25,12 +25,7 @@ THE ORDER OF THE ROUTES IS IMPORTANT!!!!
 // @access Public
 router.get("/all", (req, res) => {
     // get all list items... order by ??
-    return ToDoData.find(
-        (err, list) => {
-            if(err) return console.error(err)
-            res.send(list)
-        }
-    )
+    return ToDoData.find().then(list => res.send(list)).catch(err => res.status(500).send(err.message))
 })
 
 // @route DELETE api/to_do/:id
@@ -72,13 +67,7 @@ router.get( '/:id', (req, res) => {
      */
 
     // get the list items for the id... order by ??
-    return ToDoData.find(
-        { user_id: id },
-        (err, list) => {
-            if(err) return console.error(err)
-            res.send(list)
-        }
-    )
+    return ToDoData.find({ user_id: id }).then(list => res.send(list)).catch(err => res.status(500).send(err.message))
 })
 
 // @route POST api/to_do/
@@ -103,17 +92,9 @@ router.post( '/', (req, res) => {
     })
 
     // save the object
-    ToDoItem.save(function(err, data) {
-        if (err) {
-            //Debug
-            //console.error(err);
-            res.status(500).send({ message: "Some error occurred while saving the list." });
-        } else {
-            //Debug
-            //console.log(data);
-            res.status(200).send({ message: "The item has been added to the list."});
-        }
-    });
+    ToDoItem.save().then(() => res.status(200).send({ message: 'The item has been added to the list.' }))
+        .catch(err => res.status(500).send({ message: 'Some error occurred while saving the list.' }))
+
 })
 
 module.exports = router;

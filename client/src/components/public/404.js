@@ -1,5 +1,5 @@
 import React from 'react';
-const theImage = require('./404.png');
+import theImage from './404.png';
 
 const Missing = (props) => {
     
