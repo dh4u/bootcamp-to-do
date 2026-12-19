@@ -23,13 +23,13 @@
     "cors": "^2.8.5",
     "express": "^4.17.1",
     "is-empty": "^1.2.0",
-    "jsonwebtoken": "^8.5.1",
-    "mongoose": "^5.8.5",
-    "mongoose-assert": "^1.0.2",
-    "nodemon": "^1.19.4",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
     "passport": "^0.4.1",
     "passport-jwt": "^4.0.0",
-    "react-simple-storage": "^1.4.1",
-    "validator": "^11.1.0"
+    "validator": "^13.15.35"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }

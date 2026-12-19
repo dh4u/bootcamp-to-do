@@ -134,12 +134,7 @@ router.get("/users", (req, res) => {
     //console.log(`got to 'router.get("/users"' - "${req.params.id}"`)
 
     // get all users
-    return User.find(
-        (err, list) => {
-            if (err) return console.error(err)
-            res.send(list)
-        }
-    )
+    return User.find().select('-password').then(list => res.send(list)).catch(err => res.status(500).send(err.message))
 })
 
 // @route GET /api/auth/users/:id
@@ -150,12 +145,7 @@ router.get("/:id", (req, res) => {
     //console.log(`got to 'router.get("/:id"' - "${req.params.id}"`)
     
     // find user info
-    return User.findById(req.params.id, '-password',
-        (err, list) => {
-            if (err) return console.error(err)
-            res.send(list)
-        }
-    )
+    return User.findById(req.params.id, '-password').then(list => res.send(list)).catch(err => res.status(500).send(err.message))
 })
 
 module.exports = router;

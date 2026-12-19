@@ -53,7 +53,7 @@ const db = require("./server/config/keys").mongoDB.dbURI;
 mongoose
     .connect(
         db,
-        { useNewUrlParser: true }
+        {}
     )
     .then(() => {
             // this time could 
